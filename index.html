@@ -12,57 +12,93 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/images/paper.webp" />
-  <script>
-    /* The opening gesture is off unless this runs. Reduced motion: never on. Landing on a #link: no seal. */
-    try {
-      var d = document.documentElement;
-      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-        d.classList.add("veil-on");
-        if (!location.hash) d.classList.add("seal-on");
-      }
-    } catch (e) {}
-  </script>
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body data-page="index" class="home">
-  <!-- The invitation: one sheet of kraft paper fixed behind the whole page (images/paper.webp), so the cards read
-       as pieces of paper laid on it. The monogram lives on the seal and on the cover. -->
+  <!-- Kraft paper fixed behind the page (images/paper.webp), so the cards below the hero read as pieces of paper laid on it. -->
   <div class="paper-bg" aria-hidden="true"></div>
-
-  <!-- The veil: a sheer sheet of paper over the monogram. Four corner flaps lift away as you scroll
-       (js/home.js sets --v, 0 to 1, from the scroll handler). Decorative, off unless html.veil-on. -->
-  <div class="veil" aria-hidden="true">
-    <span class="veil__base"></span>
-    <span class="veil__flap veil__flap--tl"></span>
-    <span class="veil__flap veil__flap--tr"></span>
-    <span class="veil__flap veil__flap--bl"></span>
-    <span class="veil__flap veil__flap--br"></span>
-  </div>
 
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <!-- The cover: the monogram, the names and the dates, centered on the paper. -->
-    <section class="cover">
-      <div class="cover__text">
-        <p class="eyebrow lang-en">Our Alliance</p>
-        <p class="eyebrow lang-pt">Nossa Aliança</p>
-        <img class="cover__monogram" src="/images/monogram.png" width="700" height="734" alt="OA monogram, the letters O and A intertwined" />
-        <h1>Oghenekevwe <span class="name-pair">&amp; Andre Peter</span></h1>
-        <p class="dates-device lang-en">
-          <span>Lagos. June 12.</span>
-          <span>Salvador. June 19.</span>
-          <small>2027</small>
-        </p>
-        <p class="dates-device lang-pt">
-          <span>Lagos. 12 de junho.</span>
-          <span>Salvador. 19 de junho.</span>
-          <small>2027</small>
-        </p>
-        <a class="cover__cue" href="#details" aria-label="Scroll down">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
+    <!-- The hero: a paper cut shadow box, an arched window onto a moonlit tree with two figures and rising lanterns.
+         The picture is decoration (aria-hidden), the names and dates are real text on top of it. The entrance is CSS
+         only and plays once when motion is welcome. Without it (reduced motion, no animation) the scene is at rest. -->
+    <section class="shadowbox" aria-labelledby="hero-title">
+      <div class="shadowbox__frame">
+        <div class="shadowbox__window">
+          <svg class="shadowbox__scene" viewBox="0 0 720 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sb-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbf6eb" />
+                <stop offset="0.55" stop-color="#f4e9d3" />
+                <stop offset="0.75" stop-color="#e4d8bd" />
+              </linearGradient>
+              <radialGradient id="sb-halo">
+                <stop offset="0" stop-color="#fffaf0" />
+                <stop offset="0.32" stop-color="#ecd9ae" stop-opacity="0.75" />
+                <stop offset="1" stop-color="#b9924f" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="sb-vignette" cx="0.5" cy="0.42" r="0.78">
+                <stop offset="0.6" stop-color="#0a1d1f" stop-opacity="0" />
+                <stop offset="1" stop-color="#0a1d1f" stop-opacity="0.6" />
+              </radialGradient>
+            </defs>
+            <rect class="sb-sky" width="720" height="800" fill="url(#sb-sky)" />
+            <circle class="sb-halo" cx="360" cy="122" r="150" fill="url(#sb-halo)" />
+            <circle class="sb-moon" cx="360" cy="122" r="44" fill="#fffaf0" />
+            <path class="sb-hills" fill="#7f9c98" d="M0 600 L70 575 L130 588 L200 556 L270 580 L330 548 L400 574 L470 545 L540 572 L610 552 L720 580 V800 H0 Z" />
+            <g class="sb-tree" fill="#163f42">
+              <path d="M30 750 Q360 590 690 750 V800 H30 Z" />
+              <rect x="354" y="574" width="12" height="100" rx="3" />
+              <circle cx="300" cy="554" r="52" />
+              <circle cx="360" cy="524" r="62" />
+              <circle cx="420" cy="554" r="52" />
+              <circle cx="328" cy="582" r="46" />
+              <circle cx="394" cy="582" r="46" />
+              <ellipse cx="360" cy="586" rx="112" ry="32" />
+            </g>
+            <g class="sb-figures" fill="#0d2a2c">
+              <circle cx="338" cy="651" r="7" />
+              <path d="M328 674 Q327 660 338 659 Q349 660 348 674 Z" />
+              <circle cx="381" cy="650" r="7" />
+              <path d="M371 674 Q370 659 381 658 Q392 659 391 674 Z" />
+            </g>
+            <g class="sb-lights" fill="#f2c36b">
+              <circle cx="316" cy="546" r="4" />
+              <circle cx="364" cy="508" r="4" />
+              <circle cx="404" cy="562" r="4" />
+              <circle cx="342" cy="580" r="3.5" />
+              <circle cx="432" cy="536" r="3.5" />
+            </g>
+            <path class="sb-front" fill="#0c2526" d="M0 752 Q190 724 360 742 Q530 724 720 752 V800 H0 Z" />
+            <rect class="sb-vignette" width="720" height="800" fill="url(#sb-vignette)" />
+          </svg>
+          <div class="shadowbox__lanterns" aria-hidden="true">
+            <span class="lantern" style="--x:7%;--yn:33;--d:4.2s;--t:7s"><i></i></span>
+            <span class="lantern" style="--x:93%;--yn:29;--d:4.8s;--t:6.6s"><i></i></span>
+            <span class="lantern" style="--x:16%;--yn:52;--d:5.4s;--t:6.2s"><i></i></span>
+            <span class="lantern" style="--x:85%;--yn:54;--d:6s;--t:6.4s"><i></i></span>
+            <span class="lantern" style="--x:24%;--yn:17;--d:6.6s;--t:6.8s"><i></i></span>
+            <span class="lantern" style="--x:76%;--yn:20;--d:7.2s;--t:6s"><i></i></span>
+            <span class="lantern" style="--x:9%;--yn:64;--d:7.8s;--t:6.5s"><i></i></span>
+            <span class="lantern" style="--x:91%;--yn:68;--d:8.4s;--t:6.3s"><i></i></span>
+          </div>
+          <div class="shadowbox__text">
+            <p class="shadowbox__invite lang-en">You are invited!</p>
+            <p class="shadowbox__invite lang-pt">Você está convidado(a)!</p>
+            <h1 id="hero-title">Oghenekevwe <span class="name-pair">&amp; Andre Peter</span></h1>
+            <p class="shadowbox__date lang-en">Lagos · June 12, 2027</p>
+            <p class="shadowbox__date lang-pt">Lagos · 12 de junho de 2027</p>
+            <p class="shadowbox__reception lang-en"><span>Brazilian Reception ·</span> <span>Salvador · June 19</span></p>
+            <p class="shadowbox__reception lang-pt"><span>Recepção Brasileira ·</span> <span>Salvador · 19 de junho</span></p>
+            <img class="shadowbox__seal" src="/images/monogram.png" width="700" height="734" alt="" />
+          </div>
+        </div>
       </div>
+      <a class="shadowbox__cue" href="#details" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
     </section>
 
     <section id="details">
@@ -156,20 +192,6 @@
   </main>
 
   <footer id="site-footer" class="site-footer"></footer>
-
-  <!-- The seal: the closed invitation. Shown only with html.seal-on, opened by the first scroll, a tap,
-       or keyboard focus (js/home.js), then removed. It never locks scrolling. -->
-  <div class="seal" id="seal">
-    <button type="button" class="seal__btn">
-      <span class="seal__invite lang-en">You are invited!</span>
-      <span class="seal__invite lang-pt">Você está convidado(a)!</span>
-      <span class="seal__disc">
-        <img src="/images/monogram.png" alt="" width="700" height="734" />
-      </span>
-      <span class="seal__hint lang-en">Scroll or tap to open</span>
-      <span class="seal__hint lang-pt">Role ou toque para abrir</span>
-    </button>
-  </div>
 
   <script src="/js/main.js" defer></script>
   <script src="/js/home.js" defer></script>

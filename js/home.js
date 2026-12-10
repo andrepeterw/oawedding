@@ -1,4 +1,4 @@
-/* Home page only: the shadow box hero (pause off screen), the card reveal, the countdown, and sharing. */
+/* Home page only: the shadow box hero (pause off screen), the header after scrolling, the card reveal, the countdown, and sharing. */
 (function () {
   "use strict";
 
@@ -14,6 +14,18 @@
       hero.classList.toggle("is-offscreen", !entries[0].isIntersecting);
     }).observe(hero);
   }
+
+  /* ---- The header waits above the full screen hero and slides in once the visitor scrolls (see css: .home .site-header).
+          Back at the very top it steps away again. Only a class changes, scrolling itself is never touched. ---- */
+  var headerQueued = false;
+  var setHeader = function () {
+    headerQueued = false;
+    root.classList.toggle("header-shown", window.pageYOffset > 10);
+  };
+  window.addEventListener("scroll", function () {
+    if (!headerQueued) { headerQueued = true; window.requestAnimationFrame(setHeader); }
+  }, { passive: true });
+  setHeader();
 
   /* ---- Cards settle in as the top of each one comes into view. Checked on every scroll, so a card the visitor
           jumped past (an anchor, a fast flick) is never left hidden. Not with reduced motion. ---- */

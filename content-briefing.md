@@ -77,7 +77,7 @@ Links to Our Reception, Getting to Salvador and RSVP Salvador are shown only to 
 
 ### RSVP, registry, gallery, FAQ, contact
 - RSVP deadline: 19th February (2027). The form is a visible but disabled preview until a Tally or Formspree form is connected.
-- Registry: Pix key live (the phone number key, under Andre Peter Duque Wiggins), a card with Andre Peter's GBP bank details at Wise (account number, sort code, IBAN, Swift) for the United Kingdom and international transfers, and international guests also pending a PayPal.me link that Andre Peter creates himself. No USD details yet.
+- Registry: Pix key live (the phone number key, under Andre Peter Duque Wiggins), no bank details are published on the page (the GBP Wise card was removed in Nov 2026), and international guests are pending a PayPal.me link that Andre Peter creates himself. No USD details yet.
 - Gallery: one Google Photos album per city, links pending. FAQ: twelve entries covering getting there, dates, visas, lodging, dress codes, RSVP, language, livestream, registry and photos.
 - Contact: a disabled form preview. No home address, phone number or personal email is published.
 

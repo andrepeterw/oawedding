@@ -1337,11 +1337,6 @@ body[data-page="our-faith"] .card { text-align: center; }
 .invite-note__title { font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-ocean); }
 
 
-/* Registry: bank details */
-.bank { display: grid; gap: 0.7rem; margin: var(--space-sm) 0 0; }
-.bank dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ocean-soft); }
-.bank dd { margin: 0.1rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
-.bank dd.bank__use { font-weight: 400; font-size: 0.85rem; color: var(--color-ink-soft); }
 
 /* Form fieldsets: let a long legend wrap inside the box instead of crossing the border */
 .form fieldset legend { float: left; width: 100%; padding: 0; margin-bottom: 0.4rem; }

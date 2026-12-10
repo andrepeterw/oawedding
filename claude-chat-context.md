@@ -38,7 +38,7 @@ No em dashes, en dashes or hyphens used as punctuation, in site copy and in chat
 | Our Reception (Salvador) | `our-reception.html` | Links to Getting to Salvador and RSVP Salvador. Formerly brazilian-reception.html. Beach house to be announced, semi formal dress (the "by invitation only" box was removed), an order of the day placeholder. |
 | Getting to Salvador (subpage of Our Reception, not in the navigation) | `getting-to-salvador.html` | Brazil visa guidance (with a reconfirm note for United States, Canadian and Australian passports), suggested stays, map. |
 | RSVP Lagos and RSVP Salvador (subpages, not in the navigation) | `rsvp-lagos.html`, `rsvp-salvador.html` | Live forms, see "RSVP flow" below. "Please reply by 19th February." The old rsvp.html redirects to RSVP Lagos. |
-| Registry | `registry.html` | Honeymoon or cash fund. Pix key live, a card with GBP bank details at Wise for UK and international transfers (the numbers are on the page, not repeated here), and a PayPal style link still pending. No USD details yet. |
+| Registry | `registry.html` | Honeymoon or cash fund. Pix key live, no bank details on the page (the GBP Wise card was removed in November 2026), and a PayPal style link still pending. No USD details yet. |
 | Gallery | `gallery.html` | One shared Google Photos album per city, links pending. |
 | FAQ | `faq.html` | Twelve entries. |
 | Contact | `contact.html` | Disabled form preview. No private contact details are published. |
@@ -93,7 +93,7 @@ Environment variables on Vercel: `PLANNER_KEY` (the sync code), and the Redis co
 - Nigerian Ceremony: livestream first, then the video, menu and glossary removed, officiant to be announced.
 - Brazilian Reception: sea and music sections removed, order of the day is a placeholder.
 - RSVP: reply by 19th February, two separate pages (RSVP Lagos and RSVP Salvador), a different thank you for guests who decline.
-- Registry: GBP bank details card added.
+- Registry: the GBP bank details card was added and then removed again. No bank details are published.
 - Planner: headcount by event chart and an RSVP review queue, connected to the live RSVP form.
 
 ## Where things stand
